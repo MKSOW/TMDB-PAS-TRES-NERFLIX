@@ -1,9 +1,9 @@
 // src/lib/tmdb.ts
 
-const API_KEY = process.env.TMDB_API_KEY;
-const BASE_URL = process.env.TMDB_API_BASE_URL;
-export const TMDB_IMAGE_BASE_URL = process.env.TMDB_IMAGE_BASE_URL;
-export const POSTER_SIZE = 'w500';
+const API_KEY = process.env.NEXT_PUBLIC_TMDB_API_KEY;
+export const TMDB_IMAGE_BASE_URL = process.env.NEXT_PUBLIC_TMDB_IMAGE_BASE_URL;  
+export const BASE_URL = process.env.NEXT_PUBLIC_TMDB_API_BASE_URL;
+export const POSTER_SIZE = 'w342'; 
 
 // 1. Définition des Types (Interfaces) pour TypeScript
 
@@ -25,6 +25,9 @@ export interface MovieResponse {
 async function fetchFromTMDB(endpoint: string) {
   if (!API_KEY) {
     throw new Error("La clé API TMDB n'est pas configurée dans .env.local");
+  }
+  if (!BASE_URL) {
+    throw new Error("L'URL de base de l'API n'est pas configurée (TMDB_API_BASE_URL)");
   }
 
   // On ajoute language=fr-FR pour avoir les textes en français

@@ -2,9 +2,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  reactCompiler: true,
-  images: {
-        // Le nom de domaine que Next.js doit autoriser
+    images: {
         remotePatterns: [
             {
                 protocol: 'https',
@@ -13,7 +11,7 @@ const nextConfig: NextConfig = {
             },
         ],
     },
-    
+    reactCompiler: true,
 };
 
 export default nextConfig;
