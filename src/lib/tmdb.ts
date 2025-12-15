@@ -2,9 +2,11 @@
 
 const API_KEY = process.env.TMDB_API_KEY;
 const BASE_URL = process.env.TMDB_API_BASE_URL;
+export const TMDB_IMAGE_BASE_URL = process.env.TMDB_IMAGE_BASE_URL;
+export const POSTER_SIZE = 'w500';
 
 // 1. Définition des Types (Interfaces) pour TypeScript
-// Cela nous permettra d'avoir l'autocomplétion partout dans le projet !
+
 export interface Movie {
   id: number;
   title: string;
