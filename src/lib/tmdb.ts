@@ -5,11 +5,11 @@
 const API_KEY = process.env.NEXT_PUBLIC_TMDB_API_KEY;
 
 // Les URLs publiques sont nécessaires aux Client Components (MovieCard, MoviesPage)
-export const BASE_URL = process.env.NEXT_PUBLIC_TMDB_API_BASE_URL; 
-export const TMDB_IMAGE_BASE_URL = process.env.NEXT_PUBLIC_TMDB_IMAGE_BASE_URL; 
+export const BASE_URL = process.env.NEXT_PUBLIC_TMDB_API_BASE_URL;
+export const TMDB_IMAGE_BASE_URL = process.env.NEXT_PUBLIC_TMDB_IMAGE_BASE_URL;
 
 // Taille de poster standard pour les cartes (vous pouvez ajuster w500, w342, w185)
-export const POSTER_SIZE = 'w342'; 
+export const POSTER_SIZE = 'w342';
 
 
 // -------------------------------------------------------------------------
@@ -25,7 +25,7 @@ export interface Movie {
   vote_average: number;
   release_date: string;
   // Note: D'autres champs existent mais sont optionnels ici
-} 
+}
 
 export interface MovieResponse {
   page: number;
@@ -56,9 +56,13 @@ async function fetchFromTMDB(endpoint: string, page: number = 1): Promise<MovieR
   // Construction de l'URL complète avec la clé, la langue française, et le numéro de page
   const url = `${BASE_URL}${endpoint}?api_key=${API_KEY}&language=fr-FR&page=${page}`;
 
+  // Log pour le débogage (Masquage de la clé API)
+  const debugUrl = url.replace(API_KEY, 'HIDDEN_KEY');
+  console.log(`[TMDb Fetch] ${debugUrl}`);
+
   const response = await fetch(url, {
     // Stratégie de mise en cache Next.js : mise à jour toutes les heures (3600s)
-    next: { revalidate: 3600 } 
+    next: { revalidate: 3600 }
   });
 
   if (!response.ok) {
@@ -88,7 +92,7 @@ export async function getPopularMovies(): Promise<Movie[]> {
  */
 export async function getTopRatedMovies(maxPages: number = 5): Promise<Movie[]> {
   let allMovies: Movie[] = [];
-  
+
   // Boucle pour récupérer plusieurs pages de films (60 à 100 films)
   for (let page = 1; page <= maxPages; page++) {
     try {
@@ -102,7 +106,7 @@ export async function getTopRatedMovies(maxPages: number = 5): Promise<Movie[]> 
     } catch (error) {
       console.error(`Erreur lors du chargement de la page ${page}:`, error);
       // On arrête la boucle en cas d'erreur sur une page pour retourner ce qu'on a
-      break; 
+      break;
     }
   }
 
