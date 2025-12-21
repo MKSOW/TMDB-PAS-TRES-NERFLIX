@@ -13,7 +13,7 @@ interface MovieDetailPageProps {
 
 // C'est un Server Component, donc on peut faire 'async'
 export default async function MovieDetailPage({ params }: MovieDetailPageProps) {
-  const { id } = await params;
+  const { id } = params;
 
   // 1. Récupération des données du film
   let movie;
@@ -31,6 +31,7 @@ export default async function MovieDetailPage({ params }: MovieDetailPageProps) 
   // 3. Formattage simple des données
   const releaseYear = movie.release_date ? movie.release_date.substring(0, 4) : 'N/A';
 
+  // Si vous voulez aussi l'équipe de production (optionnel)
   // const cast = await getMovieCredits(id);
 
   return (
