@@ -12,9 +12,7 @@ export const TMDB_IMAGE_BASE_URL = process.env.NEXT_PUBLIC_TMDB_IMAGE_BASE_URL;
 export const POSTER_SIZE = 'w342';
 
 
-// -------------------------------------------------------------------------
 // 2. TYPAGES (Interfaces TypeScript)
-// -------------------------------------------------------------------------
 
 export interface Movie {
   id: number;
@@ -35,9 +33,7 @@ export interface MovieResponse {
 }
 
 
-// -------------------------------------------------------------------------
 // 3. FONCTION DE FETCH GÉNÉRIQUE (Cœur de l'API)
-// -------------------------------------------------------------------------
 
 /**
  * Fonction d'appel générique à l'API TMDb
@@ -56,10 +52,6 @@ async function fetchFromTMDB(endpoint: string, page: number = 1): Promise<MovieR
   // Construction de l'URL complète avec la clé, la langue française, et le numéro de page
   const url = `${BASE_URL}${endpoint}?api_key=${API_KEY}&language=fr-FR&page=${page}`;
 
-  // Log pour le débogage (Masquage de la clé API)
-  const debugUrl = url.replace(API_KEY, 'HIDDEN_KEY');
-  console.log(`[TMDb Fetch] ${debugUrl}`);
-
   const response = await fetch(url, {
     // Stratégie de mise en cache Next.js : mise à jour toutes les heures (3600s)
     next: { revalidate: 3600 }
@@ -74,9 +66,7 @@ async function fetchFromTMDB(endpoint: string, page: number = 1): Promise<MovieR
 }
 
 
-// -------------------------------------------------------------------------
 // 4. FONCTIONS PUBLIQUES D'ACCÈS AUX DONNÉES
-// -------------------------------------------------------------------------
 
 /**
  * Récupère les films populaires (limité à la première page pour la page d'accueil)
@@ -122,4 +112,3 @@ export async function getMovieDetails(id: string): Promise<Movie> {
   return data;
 }
 
-// -------------------------------------------------------------------------
