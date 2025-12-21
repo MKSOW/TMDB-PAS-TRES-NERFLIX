@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🍿 PasTrèsNetflix
 
-## Getting Started
+**PasTrèsNetflix** est une application web moderne de découverte de films, inspirée par les géants du streaming. Ce projet a été réalisé dans le cadre d'un devoir académique pour démontrer la maîtrise des dernières technologies web.
 
-First, run the development server:
+🔗 **Démo en ligne** : [https://tmdb-pas-tres-nerflix-oku8.vercel.app/](https://tmdb-pas-tres-nerflix-oku8.vercel.app/)
 
+---
+
+## 🚀 Fonctionnalités Clés
+
+- **Catalogue Dynamique** : Exploration de milliers de films via l'API [The Movie Database (TMDb)](https://www.themoviedb.org/).
+- **Interface Moderne** : Design épuré, "Dark Mode" immersif et animations fluides.
+- **Responsive Design** : Expérience optimisée pour mobiles, tablettes et ordinateurs.
+- **Navigation Fluide** : Système de routage dynamique avec Next.js (pages de détails de films).
+- **Performance** : Utilisation du rendu côté serveur (SSR) et statique (SSG) pour une rapidité maximale.
+
+---
+
+## 🛠️ Stack Technique
+
+Ce projet utilise les technologies les plus récentes de l'écosystème React :
+
+- **Framework** : [Next.js 16](https://nextjs.org/) (App Router & Server Components)
+- **Langage** : [TypeScript](https://www.typescriptlang.org/) (Typage strict)
+- **Styles** : [Tailwind CSS](https://tailwindcss.com/) (Utility-first CSS)
+- **Icônes** : [React Icons](https://react-icons.github.io/react-icons/)
+- **Déploiement** : [Vercel](https://vercel.com/)
+
+---
+
+## 📦 Installation et Lancement Local
+
+Pour tester le projet sur votre machine, suivez ces étapes :
+
+### 1. Cloner le dépôt
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/MKSOW/TMDB-PAS-TRES-NERFLIX.git
+cd TMDB-PAS-TRES-NERFLIX
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Installer les dépendances
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Configuration de l'environnement
+Créez un fichier `.env.local` à la racine du projet et ajoutez vos clés API TMDb :
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+# Clé API (v3 auth)
+NEXT_PUBLIC_TMDB_API_KEY=votre_cle_api_ici
 
-## Learn More
+# URL de base de l'API (Attention au /3 à la fin)
+NEXT_PUBLIC_TMDB_API_BASE_URL=https://api.themoviedb.org/3
 
-To learn more about Next.js, take a look at the following resources:
+# URL de base pour les images
+NEXT_PUBLIC_TMDB_IMAGE_BASE_URL=https://image.tmdb.org/t/p/
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 4. Lancer le serveur de développement
+```bash
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Ouvrez [http://localhost:3000](http://localhost:3000) dans votre navigateur pour voir le résultat.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📂 Structure du Projet
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/` : Pages et routes de l'application (Next.js App Router).
+  - `page.tsx` : Page d'accueil.
+  - `movies/[id]/page.tsx` : Page de détail d'un film (dynamique).
+- `src/components/` : Composants Réutilisables (Header, Hero, MovieGrid, etc.).
+- `src/lib/` : Utilitaires et fonctions d'appel API (tmdb.ts).
+
+---
+
+## 🎓 Auteur
+
+Projet réalisé par **Mamadou**.
+MDS-M1 - Développement Web Avancé.
